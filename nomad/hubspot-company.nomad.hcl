@@ -37,7 +37,7 @@ job "hubspot-company" {
 
       env {
         FLASK_ENV   = "staging"
-        DATABASE_URL = "postgresql://user:change_me@host.docker.internal:5432/hubspot_db"
+        DATABASE_URL = "postgresql://stage_user:stage_password@host.docker.internal:5432/hubspot_stage"
       }
 
       resources {
