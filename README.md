@@ -2,6 +2,8 @@
 
 A deployment-focused implementation of the HubSpot Company Extraction Service using Docker, HashiCorp Nomad, Consul service discovery, and GitHub Actions CI/CD.
 
+
+
 ## Project Overview
 
 This project automates the build, image publishing, and deployment of the HubSpot Company application to a single-node Nomad environment. GitHub Actions runs on a self-hosted Linux runner in WSL Ubuntu, builds the staging Docker image, pushes it to Docker Hub, and submits the Nomad job specification for deployment.
@@ -325,6 +327,3 @@ Only include screenshots that have actually been captured.
 - Validate and commit changes to the Nomad job specification so the repository configuration remains aligned with the deployed configuration.
 
 ---
-
-**Project:** HubSpot Company — Nomad Deployment  
-**Docker Hub image:** `tahsinuldev/hubspot-company-nomad-deployment:staging`
