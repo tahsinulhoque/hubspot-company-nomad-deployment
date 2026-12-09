@@ -2,7 +2,8 @@
 
 A deployment-focused implementation of the HubSpot Company Extraction Service using Docker, HashiCorp Nomad, Consul service discovery, and GitHub Actions CI/CD.
 
-
+**Project:** HubSpot Company — Nomad Deployment  
+**Docker Hub image:** `tahsinuldev/hubspot-company-nomad-deployment:staging`
 
 ## Project Overview
 
