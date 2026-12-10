@@ -30,7 +30,7 @@ job "hubspot-company" {
       driver = "docker"
 
       config {
-        image      = "tahsinuldev/hubspot-company-nomad-deployment:staging"
+        image      = "tahsinuldev/hubspot-company-nomad-deployment:staging-v2"
         ports      = ["http"]
         force_pull = true
       }
