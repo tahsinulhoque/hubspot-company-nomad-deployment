@@ -1,3 +1,4 @@
+
 job "prometheus" {
   datacenters = ["dc1"]
   type        = "service"
@@ -66,6 +67,10 @@ scrape_configs:
     metrics_path: "/metrics"
     static_configs:
       - targets: ["172.23.28.192:5104"]
+
+  - job_name: "node-exporter"
+    static_configs:
+      - targets: ["172.23.28.192:9100"]
 EOF
       }
 
