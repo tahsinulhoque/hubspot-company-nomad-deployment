@@ -1,4 +1,3 @@
-
 name: HubSpot Company - Nomad CI/CD
 
 on:
@@ -42,13 +41,18 @@ jobs:
             tahsinuldev/hubspot-company-nomad-deployment:staging-v2
             tahsinuldev/hubspot-company-nomad-deployment:${{ github.sha }}
 
+      - name: Prepare Nomad Job
+        run: |
+          sed "s|tahsinuldev/hubspot-company-nomad-deployment:staging-v2|tahsinuldev/hubspot-company-nomad-deployment:${GITHUB_SHA}|g" \
+            nomad/hubspot-company.nomad.hcl > /tmp/hubspot-company.nomad.hcl
+
       - name: Validate Nomad Job
         run: |
-          nomad job validate nomad/hubspot-company.nomad.hcl
+          nomad job validate /tmp/hubspot-company.nomad.hcl
 
       - name: Deploy to Nomad
         run: |
-          nomad job run -force nomad/hubspot-company.nomad.hcl
+          nomad job run /tmp/hubspot-company.nomad.hcl
 
       - name: Verify Nomad Deployment
         run: |
