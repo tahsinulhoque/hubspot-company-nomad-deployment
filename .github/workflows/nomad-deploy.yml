@@ -1,3 +1,4 @@
+
 name: HubSpot Company - Nomad CI/CD
 
 on:
@@ -38,12 +39,16 @@ jobs:
           file: ./docker/Dockerfile.staging
           push: true
           tags: |
-            tahsinuldev/hubspot-company-nomad-deployment:staging
+            tahsinuldev/hubspot-company-nomad-deployment:staging-v2
             tahsinuldev/hubspot-company-nomad-deployment:${{ github.sha }}
+
+      - name: Validate Nomad Job
+        run: |
+          nomad job validate nomad/hubspot-company.nomad.hcl
 
       - name: Deploy to Nomad
         run: |
-          nomad job run nomad/hubspot-company.nomad.hcl
+          nomad job run -force nomad/hubspot-company.nomad.hcl
 
       - name: Verify Nomad Deployment
         run: |
