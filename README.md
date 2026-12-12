@@ -523,6 +523,6 @@ The following were verified in the development environment:
 - Retrieve the current allocation address after a reschedule or redeployment; do not rely on a previous allocation IP.
 - Validate and commit changes to the Nomad job specification so the repository configuration remains aligned with the deployed configuration.
 - The current GitHub Actions workflow uses the `staging-v2` image tag and commit-SHA tag, validates the Nomad job, then submits the job with `-force`. Confirm the latest workflow run in GitHub Actions after pushing changes.
-- The current application metrics are lightweight in-memory counters; they are intended for this single-worker staging setup, not durable long-term metric storage.
+- Current application metrics are lightweight in-memory counters; they are intended for this single-worker staging setup, not durable long-term metric storage.
 
 ---
