@@ -1,4 +1,3 @@
-
 job "prometheus" {
   datacenters = ["dc1"]
   type        = "service"

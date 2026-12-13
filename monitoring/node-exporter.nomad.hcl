@@ -1,4 +1,3 @@
-
 job "node-exporter" {
   datacenters = ["dc1"]
   type        = "service"

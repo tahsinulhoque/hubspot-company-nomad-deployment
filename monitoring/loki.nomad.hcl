@@ -1,4 +1,3 @@
-
 job "loki" {
   datacenters = ["dc1"]
   type        = "service"
