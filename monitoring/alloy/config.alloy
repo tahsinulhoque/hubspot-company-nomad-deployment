@@ -1,0 +1,42 @@
+
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+discovery.relabel "hubspot" {
+  targets = discovery.docker.containers.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/web-.*"
+    action        = "keep"
+  }
+
+  rule {
+    target_label = "job"
+    replacement  = "hubspot-company"
+  }
+
+  rule {
+    target_label = "service"
+    replacement  = "hubspot-extraction-service"
+  }
+
+  rule {
+    target_label = "environment"
+    replacement  = "staging"
+  }
+}
+
+loki.source.docker "hubspot" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.relabel.hubspot.output
+  forward_to = [loki.write.local.receiver]
+  refresh_interval = "5s"
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://172.23.28.192:3100/loki/api/v1/push"
+  }
+}
