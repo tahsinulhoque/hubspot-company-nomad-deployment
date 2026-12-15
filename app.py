@@ -91,7 +91,7 @@ def create_app(config_name=None):
     app.config.from_object(config)
 
     # Debug: Print configuration to see what's loaded
-    print(f"DEBUG: DATABASE_URL = {getattr(config, 'DATABASE_URL', 'NOT_SET')}")
+    print(f"DEBUG: DATABASE_URL configured: {bool(getattr(config, 'DATABASE_URL', None))}")
     print(f"DEBUG: Config type = {type(config)}")
 
     # Initialize CORS - Fixed CORS configuration for Swagger
