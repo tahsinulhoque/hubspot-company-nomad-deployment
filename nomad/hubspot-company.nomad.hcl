@@ -1,3 +1,4 @@
+
 job "hubspot-company" {
   datacenters = ["dc1"]
   type        = "service"
@@ -36,8 +37,18 @@ job "hubspot-company" {
       }
 
       env {
-        FLASK_ENV   = "staging"
-        DATABASE_URL = "postgresql://stage_user:stage_password@host.docker.internal:5432/hubspot_stage"
+        FLASK_ENV = "staging"
+      }
+
+      template {
+        data = <<-EOF
+        {{ with nomadVar "nomad/jobs/hubspot-company" }}
+        DATABASE_URL={{ .DATABASE_URL }}
+        {{ end }}
+        EOF
+
+        destination = "secrets/database.env"
+        env         = true
       }
 
       resources {
