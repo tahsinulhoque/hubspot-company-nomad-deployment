@@ -1,0 +1,29 @@
+groups:
+  - name: infrastructure-alerts
+    rules:
+      - alert: PrometheusTargetDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Prometheus target is down"
+          description: "Target {{ $labels.job }} at {{ $labels.instance }} is down."
+
+      - alert: HubSpotApplicationDown
+        expr: up{job="hubspot-company"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HubSpot application is down"
+          description: "HubSpot Company application is not responding to Prometheus scrapes."
+
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage detected"
+          description: "Node memory usage is above 90%."
