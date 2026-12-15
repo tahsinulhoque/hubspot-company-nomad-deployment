@@ -1,3 +1,4 @@
+
 job "prometheus" {
   datacenters = ["dc1"]
   type        = "service"
@@ -22,55 +23,19 @@ job "prometheus" {
       driver = "docker"
 
       config {
-        image = "prom/prometheus:latest"
+        image = "prom/prometheus:v3.13.7"
         ports = ["http"]
 
         args = [
           "--config.file=/etc/prometheus/prometheus.yml",
-          "--storage.tsdb.path=/prometheus"
+          "--storage.tsdb.path=/prometheus",
+          "--web.enable-lifecycle"
         ]
 
         volumes = [
-          "local/prometheus.yml:/etc/prometheus/prometheus.yml:ro"
+          "/mnt/c/Users/DCL/Desktop/hubspot-company-nomad-deployment/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro",
+          "/mnt/c/Users/DCL/Desktop/hubspot-company-nomad-deployment/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro"
         ]
-      }
-
-      template {
-        destination = "local/prometheus.yml"
-        change_mode = "restart"
-
-        data = <<-EOF
-global:
-  scrape_interval: 15s
-
-scrape_configs:
-  - job_name: "prometheus"
-    static_configs:
-      - targets: ["localhost:9090"]
-
-  - job_name: "nomad"
-    metrics_path: "/v1/metrics"
-    params:
-      format: ["prometheus"]
-    static_configs:
-      - targets: ["172.23.28.192:4646"]
-
-  - job_name: "consul"
-    metrics_path: "/v1/agent/metrics"
-    params:
-      format: ["prometheus"]
-    static_configs:
-      - targets: ["172.23.28.192:8500"]
-
-  - job_name: "hubspot-company"
-    metrics_path: "/metrics"
-    static_configs:
-      - targets: ["172.23.28.192:5104"]
-
-  - job_name: "node-exporter"
-    static_configs:
-      - targets: ["172.23.28.192:9100"]
-EOF
       }
 
       resources {

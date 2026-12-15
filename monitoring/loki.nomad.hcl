@@ -22,7 +22,7 @@ job "loki" {
       driver = "docker"
 
       config {
-        image = "grafana/loki:latest"
+        image = "grafana/loki:3.7.11"
         ports = ["http"]
         args = [
           "-config.file=/etc/loki/local-config.yaml"

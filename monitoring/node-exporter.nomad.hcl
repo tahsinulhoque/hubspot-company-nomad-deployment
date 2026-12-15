@@ -23,7 +23,7 @@ job "node-exporter" {
       driver = "docker"
 
       config {
-        image        = "prom/node-exporter:latest"
+        image        = "prom/node-exporter:v1.13.1"
         network_mode = "bridge"
         ports        = ["metrics"]
 
