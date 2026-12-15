@@ -19,6 +19,9 @@ jobs:
     name: Build, Push & Deploy
     runs-on: [self-hosted, Linux, X64]
 
+    env:
+      DOCKER_CONFIG: /home/dcl/.docker-ci
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
